@@ -1,0 +1,10 @@
+{
+  "cwd": ".",
+  "worker_quiet_seconds": 1800,
+  "protect": [],
+  "steps": [
+    {"name": "install", "cmd": "pip install -r requirements.txt", "timeout": 600},
+    {"name": "tests", "cmd": "pytest -q", "must_contain": "passed", "after": "install", "timeout": 900},
+    {"name": "build", "cmd": "make build", "after": "tests", "timeout": 1800}
+  ]
+}
