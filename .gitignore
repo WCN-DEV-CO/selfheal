@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.selfheal/
+*.egg-info/
+dist/
+build/
