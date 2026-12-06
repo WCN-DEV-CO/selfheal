@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selfheal"
+version = "0.1.0"
+description = "A worker, observer and healer that watch each other, so an AI agent's long job survives cancelled tool calls and failures without a human typing 'keep going'."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["ai-agent", "self-healing", "supervisor", "watchdog", "tool-call", "retry", "resilience", "llm"]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux"]
+
+[project.scripts]
+selfheal = "selfheal.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
