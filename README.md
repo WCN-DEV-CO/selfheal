@@ -110,6 +110,12 @@ Put one line in your agent's instructions:
 
 Developed on Linux. Windows uses detached process flags and macOS falls back to `ps` for process matching; both are best effort and less tested. Bug reports welcome.
 
+## Related: retrying a single call
+
+`selfheal` keeps a whole **run** alive. It retries a failed *step* on a fixed schedule (30 s, 1 min, 2 min, 5 min, 10 min) and does not add jitter, so a fleet of agents all retrying the same service would retry in step with each other.
+
+For the single call inside a step, use its companion library [**retry-jitter**](https://github.com/WCN-DEV-CO/retry-jitter). Its `resilient()` decorator adds decorrelated jitter, a total time budget, a per-attempt timeout, `Retry-After` handling and a resumable state file, with zero dependencies. The two stack: `retry-jitter` keeps one call alive for seconds to minutes, `selfheal` keeps the whole job alive for hours.
+
 ## Tests
 
 ```bash
